@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BooruWare icon: three tiles and a heart (the same as BooruWare's own icon) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:scaleX="1.5" android:scaleY="1.5" android:translateX="6" android:translateY="6">
+        <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.95"
+            android:pathData="M18,14h8a4,4 0,0 1,4 4v8a4,4 0,0 1,-4 4h-8a4,4 0,0 1,-4 -4v-8a4,4 0,0 1,4 -4z" />
+        <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.6"
+            android:pathData="M38,14h8a4,4 0,0 1,4 4v8a4,4 0,0 1,-4 4h-8a4,4 0,0 1,-4 -4v-8a4,4 0,0 1,4 -4z" />
+        <path android:fillColor="#FFFFFFFF" android:fillAlpha="0.6"
+            android:pathData="M18,34h8a4,4 0,0 1,4 4v8a4,4 0,0 1,-4 4h-8a4,4 0,0 1,-4 -4v-8a4,4 0,0 1,4 -4z" />
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M42,51C42,51 34,46.4 34,41C34,38.6 35.8,36.8 38,36.8C39.7,36.8 41,37.8 42,39.2C43,37.8 44.3,36.8 46,36.8C48.2,36.8 50,38.6 50,41C50,46.4 42,51 42,51Z" />
+    </group>
+</vector>

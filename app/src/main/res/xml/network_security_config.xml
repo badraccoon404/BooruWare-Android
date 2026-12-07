@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BooruWare only talks to the PC on your home network. With "Encrypt the connection" off in
+     BooruWare, that is plain http; with it on, the app checks the PC's own certificate itself. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

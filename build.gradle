@@ -1,0 +1,4 @@
+// BooruWare for Android - Copyright (c) 2026 Badraccoon404. All rights reserved.
+plugins {
+    id "com.android.application" version "8.5.2" apply false
+}

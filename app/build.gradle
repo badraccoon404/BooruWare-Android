@@ -1,0 +1,45 @@
+// BooruWare for Android - Copyright (c) 2026 Badraccoon404. All rights reserved.
+plugins {
+    id "com.android.application"
+}
+
+def keystorePath = System.getenv("BOORUWARE_KEYSTORE")
+
+android {
+    namespace "com.badraccoon404.booruware"
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.badraccoon404.booruware"
+        minSdk 26
+        targetSdk 34
+        versionCode Integer.parseInt(System.getenv("BOORUWARE_VERSION_CODE") ?: "1")
+        versionName "1.0." + (System.getenv("BOORUWARE_VERSION_CODE") ?: "1")
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storeType "pkcs12"
+                storePassword System.getenv("BOORUWARE_KEYSTORE_PASSWORD")
+                keyAlias "booruware"
+                keyPassword System.getenv("BOORUWARE_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePath) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
