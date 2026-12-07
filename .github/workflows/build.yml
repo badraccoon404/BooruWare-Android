@@ -1,0 +1,59 @@
+# BooruWare for Android - Copyright (c) 2026 Badraccoon404. All rights reserved.
+# Builds the APK on every change and publishes it on the Releases page.
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.BOORUWARE_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > "$RUNNER_TEMP/booruware.p12"
+            echo "BOORUWARE_KEYSTORE=$RUNNER_TEMP/booruware.p12" >> "$GITHUB_ENV"
+          else
+            echo "::error::The signing key secret (BOORUWARE_KEYSTORE_B64) is missing. See README.md."
+            exit 1
+          fi
+
+      - name: Build
+        env:
+          BOORUWARE_KEYSTORE_PASSWORD: ${{ secrets.BOORUWARE_KEYSTORE_PASSWORD }}
+          BOORUWARE_VERSION_CODE: ${{ github.run_number }}
+        run: gradle --no-daemon :app:assembleRelease
+
+      - name: Name the APK
+        run: cp app/build/outputs/apk/release/app-release.apk "BooruWare-1.0.${{ github.run_number }}.apk"
+
+      - name: Publish on the Releases page
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: BooruWare for Android 1.0.${{ github.run_number }}
+          body: |
+            Download the .apk below on your phone and open it to install or update BooruWare.
+            On the PC, BooruWare needs Settings › Phone & devices switched on.
+            © 2026 Badraccoon404. All rights reserved.
+          files: BooruWare-1.0.${{ github.run_number }}.apk
+          make_latest: true
